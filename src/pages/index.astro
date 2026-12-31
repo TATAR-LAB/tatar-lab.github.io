@@ -418,14 +418,14 @@ const externalLink = { target: '_blank', rel: 'noopener noreferrer' };
           We are glad to hear from prospective graduate and undergraduate students, and from collaborators in
           government, industry, and insurance. A short note about what you are working on is the best place to start.
         </p>
-        <a class="btn-primary mt-8 inline-flex" href="mailto:utatar@albany.edu">Get in touch</a>
+        <a class="btn-primary mt-8 inline-flex" href="#contact-email" data-email-button>Get in touch</a>
       </div>
 
       <dl class="border-b border-hairline md:col-span-5 md:col-start-8">
         <div class="border-t border-hairline py-5">
           <dt class="text-sm text-muted">Email</dt>
-          <dd class="mt-1 text-lg">
-            <a class="text-link" href="mailto:utatar@albany.edu">utatar@albany.edu</a>
+          <dd id="contact-email" class="mt-1 scroll-mt-24 text-lg">
+            <a class="text-link" data-email>utatar [at] albany [dot] edu</a>
           </dd>
         </div>
         <div class="border-t border-hairline py-5">
@@ -446,3 +446,24 @@ const externalLink = { target: '_blank', rel: 'noopener noreferrer' };
     </div>
   </Section>
 </Layout>
+
+<script>
+  // The address is assembled here so it is not in the page source as plain text, where simple spam bots look.
+  function revealEmail() {
+    const link = document.querySelector<HTMLAnchorElement>('[data-email]');
+    if (!link) return;
+
+    const address = (link.textContent ?? '')
+      .trim()
+      .replace(/\s*\[at\]\s*/, '@')
+      .replace(/\s*\[dot\]\s*/g, '.');
+    link.textContent = address;
+    link.href = `mailto:${address}`;
+
+    const button = document.querySelector<HTMLAnchorElement>('[data-email-button]');
+    if (button) button.href = `mailto:${address}?subject=${encodeURIComponent('TATAR Lab inquiry')}`;
+  }
+
+  revealEmail();
+  document.addEventListener('astro:after-swap', revealEmail);
+</script>
