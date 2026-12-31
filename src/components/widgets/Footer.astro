@@ -1,5 +1,6 @@
 ---
-const year = new Date().getFullYear();
+// 2027 is the minimum year; later years follow the build date.
+const year = Math.max(2027, new Date().getFullYear());
 ---
 
 <footer class="relative border-t border-slate-200 not-prose dark:border-slate-800">

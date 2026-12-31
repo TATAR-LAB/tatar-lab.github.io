@@ -55,24 +55,24 @@ const research = [
       'Comparing language models on security needs a shared measure. We build adversarial evaluations and scoring on established taxonomies, and trace how risk in a base model carries into the models built from it.',
   },
   {
-    title: 'Cyber & AI insurance',
+    title: 'Human-AI teaming & oversight',
     description:
-      'Cyber risk is still hard to price. We study how catastrophic and systemic exposures behave and where policies written before AI leave coverage ambiguous.',
+      'People now do security and risk work alongside AI. We measure how much access to a model changes what they can do, and study when they should trust its output, check it, or take back control.',
   },
   {
-    title: 'Economics of cybersecurity',
+    title: 'Insurance & economics of cyber and AI risk',
     description:
-      'Organizations set security budgets under uncertainty, and the incentives rarely point where the risk is. We apply risk analysis, operations research, and economics to prioritize security investment and risk mitigation.',
+      'Cyber and AI risks are hard to price, and security budgets are set under uncertainty. We study how catastrophic and systemic exposures behave, where policies written before AI leave coverage ambiguous, and how to prioritize security investment.',
   },
   {
-    title: 'Critical infrastructure',
+    title: 'Critical infrastructure protection',
     description:
-      'Attacks on infrastructure do not stop at the system they hit. We model how disruptions cascade across healthcare, space, maritime, and other interconnected sectors, and study the new risks AI brings to industrial control systems.',
+      'Attacks on infrastructure do not stop at the system they hit. We model how disruptions cascade across healthcare, space, maritime, and other interconnected sectors, and evaluate what AI can do on industrial control system security tasks.',
   },
   {
-    title: 'AI governance, oversight & policy',
+    title: 'AI governance & policy',
     description:
-      'Governing AI starts with a reliable record of how it fails in the world. We build that record and evaluate the tools meant to govern AI. We also study how people keep oversight of autonomous systems, and work on the policy and national security questions that follow.',
+      'Governing AI starts with a reliable record of how it fails in the world. We build that record, evaluate the tools meant to govern AI, and work on the policy and national security questions that follow.',
   },
 ].map((item, i) => ({ ...item, number: String(i + 1).padStart(2, '0'), anchor: `research-${i + 1}` }));
 
@@ -137,9 +137,9 @@ const impact = [
 const teamGroups = [
   {
     label: 'Graduate students',
-    members: [{ name: 'Hakan T. Otal', role: 'Lab Manager' }, { name: 'Tugce Unlu' }, { name: 'Turkan Kocyigit' }],
+    members: [{ name: 'Hakan T. Otal', role: 'Lab Manager' }, { name: 'Tugce Unlu' }, { name: 'Vishwa Rao' }],
   },
-  { label: 'Resident researchers', members: [{ name: 'Brianna Bace' }] },
+  { label: 'Resident researchers', members: [{ name: 'Brianna Bace' }, { name: 'Turkan Kocyigit' }] },
   {
     label: 'Undergraduate students',
     members: [
