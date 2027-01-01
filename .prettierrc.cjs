@@ -6,6 +6,8 @@ module.exports = {
   tabWidth: 2,
   trailingComma: 'es5',
   useTabs: false,
+  // Git checks files out with Windows line endings on Windows, so accept either kind.
+  endOfLine: 'auto',
 
   plugins: [require.resolve('prettier-plugin-astro')],
 
