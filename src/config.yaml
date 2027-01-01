@@ -17,6 +17,10 @@ metadata:
     follow: true
   openGraph:
     site_name: TATAR Lab
+    images:
+      - url: '~/assets/images/social-preview.png'
+        width: 1200
+        height: 630
     type: website
   twitter:
     cardType: summary_large_image
