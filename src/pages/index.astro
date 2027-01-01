@@ -101,17 +101,19 @@ const initiatives = [
   },
 ];
 
+// `height` is the drawn height in px at the default text size. It is set per logo so that each one covers
+// about the same area: the round seals are taller, the wide wordmarks are shorter.
 const sponsors = [
-  { name: 'National Science Foundation', image: nsfLogo.src },
-  { name: 'Department of Defense', image: dodLogo.src },
-  { name: 'Air Force Research Laboratory', image: afrlLogo.src },
-  { name: 'Office of Naval Research', image: onrLogo.src },
-  { name: 'National Institute of Standards and Technology', image: nistLogo.src },
-  { name: 'National Security Agency', image: nsaLogo.src },
-  { name: 'NATO Science for Peace and Security Programme', image: natoLogo.src },
-  { name: 'Griffiss Institute', image: griffissLogo.src },
-  { name: 'Global Forum on Cyber Expertise', image: gfceLogo.src },
-  { name: 'Society of Actuaries', image: soaLogo.src },
+  { name: 'National Science Foundation', image: nsfLogo.src, height: 66 },
+  { name: 'Department of Defense', image: dodLogo.src, height: 66 },
+  { name: 'Air Force Research Laboratory', image: afrlLogo.src, height: 64 },
+  { name: 'Office of Naval Research', image: onrLogo.src, height: 44 },
+  { name: 'National Institute of Standards and Technology', image: nistLogo.src, height: 29 },
+  { name: 'National Security Agency', image: nsaLogo.src, height: 66 },
+  { name: 'NATO Science for Peace and Security Programme', image: natoLogo.src, height: 42 },
+  { name: 'Griffiss Institute', image: griffissLogo.src, height: 54 },
+  { name: 'Global Forum on Cyber Expertise', image: gfceLogo.src, height: 50 },
+  { name: 'Society of Actuaries', image: soaLogo.src, height: 34 },
 ];
 
 const impact = [
@@ -176,15 +178,15 @@ const externalLink = { target: '_blank', rel: 'noopener noreferrer' };
       </h1>
 
       <div class="mt-12 grid gap-12 border-t border-hairline pt-8 md:mt-16 md:grid-cols-12 md:gap-8">
-        <div class="md:col-span-6">
+        <div class="md:col-span-7 lg:col-span-6">
           <p class="text-xl font-medium leading-7 text-heading">Quantifying cyber risk and securing AI</p>
           <p class="mt-3 max-w-xl text-lg leading-relaxed text-muted">
             We study cyber risk and insurance, the security and safety of AI systems, and the protection of critical
             infrastructure.
           </p>
           <div class="mt-8 flex flex-col gap-3 sm:flex-row">
-            <a class="btn-primary w-full sm:w-auto" href="#research">Explore our research</a>
-            <a class="btn w-full sm:w-auto" href="#contact">Work with us</a>
+            <a class="btn-primary w-full whitespace-nowrap sm:w-auto" href="#research">Explore our research</a>
+            <a class="btn w-full whitespace-nowrap sm:w-auto" href="#contact">Work with us</a>
           </div>
         </div>
 
@@ -278,8 +280,14 @@ const externalLink = { target: '_blank', rel: 'noopener noreferrer' };
       {
         sponsors.map((sponsor) => (
           <li class="flex flex-col items-center text-center">
-            <div class="flex h-14 w-full items-center justify-center">
-              <img class="max-h-14 max-w-[9rem] object-contain" src={sponsor.image} alt="" loading="lazy" />
+            <div class="flex h-[4.25rem] w-full items-center justify-center">
+              <img
+                class="w-auto max-w-full object-contain"
+                style={`height:${sponsor.height / 16}rem`}
+                src={sponsor.image}
+                alt=""
+                loading="lazy"
+              />
             </div>
             <p class="mt-4 max-w-[12rem] text-[0.8125rem] leading-snug text-muted">{sponsor.name}</p>
           </li>

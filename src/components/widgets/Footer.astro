@@ -1,6 +1,16 @@
 ---
+import { getHomePermalink } from '~/utils/permalinks';
+
 // 2027 is the minimum year; later years follow the build date.
 const year = Math.max(2027, new Date().getFullYear());
+
+// These repeat links from the page body. Contact is an anchor on the homepage, so it is written from the
+// site root to work on the 404 page too.
+const links = [
+  { text: 'Contact', href: `${getHomePermalink()}#contact` },
+  { text: 'Google Scholar', href: 'https://scholar.google.com/citations?user=3agv4kcAAAAJ&hl=en', external: true },
+  { text: 'GitHub', href: 'https://github.com/TATAR-LAB', external: true },
+];
 ---
 
 <footer class="relative border-t border-slate-200 not-prose dark:border-slate-800">
@@ -13,6 +23,23 @@ const year = Math.max(2027, new Date().getFullYear());
       <p class="mt-1">Department of Cybersecurity</p>
       <p>University at Albany, SUNY</p>
     </div>
-    <p>© {year}</p>
+    <div class="sm:text-right">
+      <ul class="flex flex-wrap justify-center gap-x-6 font-medium text-primary dark:text-white sm:justify-end">
+        {
+          links.map(({ text, href, external }) => (
+            <li>
+              <a
+                class="inline-block py-1 hover:underline hover:underline-offset-4"
+                href={href}
+                {...(external ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
+              >
+                {text}
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+      <p class="mt-1">© {year} TATAR Lab, University at Albany</p>
+    </div>
   </div>
 </footer>
